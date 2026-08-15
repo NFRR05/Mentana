@@ -1,0 +1,6 @@
+Il Nostro Metodo Scientifico (Approcci terapeutici utilizzati: cognitivo-comportamentale, sistemico-relazionale, ecc.)
+Storie di Rinascita / Testimonianze (Recensioni ed esperienze reali dei pazienti in formato anonimo o video)
+Piani e Prezzi (Trasparenza su costi a seduta, abbonamenti e rimborsabilità assicurativa)
+Domande Frequenti (FAQ) (Privacy, riservatezza, cambio terapeuta, durata sedute, gestione appuntamenti)
+Banner di Chiusura / Final CTA (Richiamo d'impatto all'azione per prenotare il primo colloquio)
+Footer (Contatti di emergenza 24/7, note legali, privacy policy e link di navigazione)
