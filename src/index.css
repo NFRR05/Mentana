@@ -712,16 +712,12 @@ body {
 
 .bento-card-2 .bento-title,
 .bento-card-3 .bento-title {
-  color: #1A1A1A;
-  font-weight: 700;
   position: relative;
   z-index: 2;
 }
 
 .bento-card-2 .bento-text,
 .bento-card-3 .bento-text {
-  color: #444444;
-  font-weight: 500;
   position: relative;
   z-index: 2;
 }
@@ -735,27 +731,82 @@ body {
 }
 
 /* Visual Elements Inside Cards */
-/* Pill in Card 1 */
-.bento-visual-pill {
-  margin-top: 14px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background-color: white;
-  border-radius: 50px;
-  padding: 6px 14px;
-  align-self: flex-start;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: #1A1A1A;
-  border: 1px solid #E5E5E5;
+/* Card 1: Stress -> Calma De-escalation (Harmonized with Card 5) */
+.bento-visual-calm {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+  width: 100%;
 }
 
-.pill-icon {
-  font-size: 0.8rem;
-  color: var(--accent);
+.calm-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #777777;
+  letter-spacing: 0.02em;
+  margin-bottom: 8px;
 }
+
+.calm-labels-arrow {
+  color: #AAAAAA;
+  font-size: 0.75rem;
+}
+
+.calm-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  height: 52px;
+  width: 100%;
+}
+
+@keyframes deescalation1 {
+  0%, 15% { height: 100%; }
+  40%, 70% { height: 100%; }
+  88%, 100% { height: 100%; }
+}
+
+@keyframes deescalation2 {
+  0%, 15% { height: 100%; }
+  40%, 70% { height: 78%; }
+  88%, 100% { height: 100%; }
+}
+
+@keyframes deescalation3 {
+  0%, 15% { height: 100%; }
+  40%, 70% { height: 55%; }
+  88%, 100% { height: 100%; }
+}
+
+@keyframes deescalation4 {
+  0%, 15% { height: 100%; }
+  40%, 70% { height: 35%; }
+  88%, 100% { height: 100%; }
+}
+
+@keyframes deescalation5 {
+  0%, 15% { height: 100%; }
+  40%, 70% { height: 15%; }
+  88%, 100% { height: 100%; }
+}
+
+.calm-bar {
+  flex: 1;
+  background-color: #1A1A1A;
+  border-radius: 8px;
+  height: 100%;
+  transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.c-bar-1 { animation: deescalation1 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.c-bar-2 { animation: deescalation2 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.c-bar-3 { animation: deescalation3 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.c-bar-4 { animation: deescalation4 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.c-bar-5 { animation: deescalation5 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
 
 /* Card 2: Stacked Image & Mini Cards */
 .bento-visual-stacked {
@@ -979,13 +1030,13 @@ body {
   justify-content: center;
 }
 
-/* Proof Flower Grid & Cards */
+/* Proof Flower Grid & 5 Cards (The 5 Petals of Mentana) */
 .proof-flower-grid {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 20px;
-  padding: 20px 0;
+  gap: 0;
+  padding: 30px 0 20px 0;
   position: relative;
   transform: translateY(-550px);
   transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
@@ -997,57 +1048,78 @@ body {
 }
 
 .proof-card {
-  width: 389px;
-  height: 470px;
+  width: 330px;
+  min-width: 330px;
+  height: 420px;
   background-color: #fbf8a2;
   border-radius: 12px;
-  padding: 12px 12px 0 12px;
+  padding: 10px 10px 0 10px;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
   overflow: hidden;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  margin: 0 -36px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.05);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
+  cursor: default;
 }
 
-/* Permanent Fanned Out (Flower) Layout */
-.proof-card.card-left {
-  transform: rotate(-6deg) translateY(16px);
+/* 5 Petals Botanical Fan-Out Arc */
+.proof-card.card-1 {
+  transform: rotate(-10deg) translateY(24px);
   z-index: 1;
 }
 
-.proof-card.card-center {
-  transform: rotate(0deg) translateY(-16px);
+.proof-card.card-2 {
+  transform: rotate(-5deg) translateY(6px);
   z-index: 2;
 }
 
-.proof-card.card-right {
-  transform: rotate(6deg) translateY(16px);
+.proof-card.card-3 {
+  transform: rotate(0deg) translateY(-16px);
+  z-index: 3;
+}
+
+.proof-card.card-4 {
+  transform: rotate(5deg) translateY(6px);
+  z-index: 2;
+}
+
+.proof-card.card-5 {
+  transform: rotate(10deg) translateY(24px);
   z-index: 1;
 }
 
 /* Interactive Focus on Hover */
 .proof-card:hover {
-  transform: rotate(0deg) translateY(-24px) scale(1.04) !important;
-  z-index: 20 !important;
+  transform: rotate(0deg) translateY(-28px) scale(1.04) !important;
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.14);
+  z-index: 30 !important;
 }
 
 .proof-card-img-wrapper {
   width: 100%;
-  height: 240px;
+  height: 210px;
   overflow: hidden;
-  border-radius: 12px 12px 0 0;
+  border-radius: 10px 10px 0 0;
+  position: relative;
 }
 
 .proof-card-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 12px 12px 0 0;
+  border-radius: 10px 10px 0 0;
   display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.proof-card:hover .proof-card-img {
+  transform: scale(1.04);
 }
 
 .proof-card-body {
-  padding: 22px 20px 24px 20px;
+  padding: 18px 16px 20px 16px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -1055,27 +1127,20 @@ body {
 
 .proof-card-title {
   font-family: 'Inter', sans-serif;
-  font-size: 1.35rem;
+  font-size: 1.22rem;
   font-weight: 600;
   line-height: 1.3;
   color: #1A1A1A;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .proof-card-subtitle {
   font-family: 'Inter', sans-serif;
-  font-size: 0.95rem;
-  line-height: 1.5;
+  font-size: 0.85rem;
+  line-height: 1.45;
   color: #555555;
   font-weight: 400;
-}
-
-.proof-card-meta {
-  font-family: 'Inter', sans-serif;
-  font-size: 0.85rem;
-  color: #777777;
-  margin-top: auto;
-  font-weight: 400;
+  margin: 0;
 }
 
 /* How It Works Section */
@@ -1308,8 +1373,14 @@ body {
 }
 
 /* Right Column (Scrolling Cards) */
-.therapists-right {
+.therapists-right-wrapper {
   flex: 0 0 54%;
+  display: flex;
+  flex-direction: column;
+}
+
+.therapists-right {
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 56px;
@@ -1323,12 +1394,6 @@ body {
 }
 
 .therapist-image-container {
-  position: relative;
-  width: 100%;
-  overflow: visible;
-}
-
-.therapist-image-inner {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -1352,6 +1417,12 @@ body {
   object-fit: cover;
   object-position: center 20%;
   display: block;
+  border-radius: 16px;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.therapist-card:hover .therapist-img {
+  transform: scale(1.03);
 }
 
 .therapist-info {
@@ -1375,6 +1446,314 @@ body {
   color: #555555;
   font-weight: 400;
   line-height: 1.4;
+}
+
+/* ==========================================================================
+   Stories Section (Storie di Rinascita - Mirrored Layout)
+   ========================================================================== */
+
+.stories-section {
+  padding: 120px 40px;
+  background-color: #FFFFFF;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  overflow: visible;
+}
+
+.stories-flower-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.stories-flower-sticky {
+  position: sticky;
+  top: 180px;
+  width: 100%;
+  height: 0;
+  pointer-events: auto;
+}
+
+.stories-container {
+  max-width: 1100px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 72px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Left Column (Scrolling Cards) */
+.stories-left-wrapper {
+  flex: 0 0 54%;
+  display: flex;
+  flex-direction: column;
+}
+
+.stories-left {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.story-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  cursor: default;
+}
+
+.story-image-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #F7F7F8;
+  border: 1px solid #EDEDF0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  z-index: 2;
+}
+
+.story-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 16px;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.story-card:hover .story-img {
+  transform: scale(1.03);
+}
+
+.story-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 2px;
+}
+
+.story-tag {
+  align-self: flex-start;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #1A1A1A;
+  background-color: #fbf8a2;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 2px;
+}
+
+.story-quote {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.55;
+  color: #2D2D2D;
+  margin: 0;
+}
+
+.story-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #777777;
+  margin: 0;
+}
+
+/* Right Column (Sticky Header & CTA) */
+.stories-right {
+  flex: 0 0 40%;
+  position: relative;
+  align-self: stretch;
+}
+
+.stories-right-sticky {
+  position: sticky;
+  top: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stories-title-main {
+  font-family: 'Instrument Serif', serif;
+  font-size: 56px;
+  line-height: 1.15;
+  font-weight: normal;
+  font-style: italic;
+  color: var(--text-color);
+  margin-bottom: 4px;
+}
+
+.stories-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: #555555;
+  font-weight: 400;
+  max-width: 440px;
+  margin-bottom: 12px;
+}
+
+.stories-cta-wrapper {
+  display: flex;
+}
+
+/* ==========================================================================
+   Mobile Carousel Controls (Hidden on desktop)
+   ========================================================================== */
+.mobile-carousel-controls {
+  display: none;
+}
+
+/* ==========================================================================
+   FAQ Section (Frequently Asked Questions - Minimalist Pill Cards)
+   ========================================================================== */
+
+.faq-section {
+  padding: 130px 40px;
+  background-color: #FFFFFF;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.faq-container {
+  max-width: 820px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+.faq-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 620px;
+}
+
+.faq-title-main {
+  font-family: 'Instrument Serif', serif;
+  font-size: 56px;
+  line-height: 1.15;
+  font-weight: normal;
+  font-style: italic;
+  color: var(--text-color);
+  margin: 0;
+}
+
+.faq-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: #555555;
+  font-weight: 400;
+  margin: 0;
+}
+
+.faq-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.faq-item {
+  width: 100%;
+  background-color: #F7F7F8;
+  border: 1px solid #EDEDF0;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.faq-item:hover {
+  border-color: #E2E2E6;
+  background-color: #F4F4F6;
+}
+
+.faq-item.is-open {
+  border-color: #D6D6DA;
+  background-color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+
+.faq-question-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 26px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  user-select: none;
+}
+
+.faq-question-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.06rem;
+  font-weight: 500;
+  color: #1A1A1A;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.faq-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 50%;
+  color: #777777;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
+}
+
+.faq-item.is-open .faq-icon-wrapper {
+  transform: rotate(45deg);
+  color: #1A1A1A;
+}
+
+.faq-answer-container {
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+.faq-answer-inner {
+  padding: 0 26px 22px 26px;
+}
+
+.faq-answer-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #555555;
+  margin: 0;
 }
 
 /* ==========================================================================
@@ -1414,12 +1793,30 @@ body {
   .proof-section,
   .hiw-section,
   .services-section,
-  .therapists-section {
+  .therapists-section,
+  .stories-section {
     padding: 90px 28px;
   }
 
   .proof-flower-grid {
+    gap: 12px;
     transform: translateY(-380px);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .proof-card {
+    width: 210px;
+    min-width: 210px;
+    height: 390px;
+  }
+
+  .proof-card.card-1,
+  .proof-card.card-2,
+  .proof-card.card-3,
+  .proof-card.card-4,
+  .proof-card.card-5 {
+    transform: none;
   }
 
   .bento-card-1,
@@ -1638,39 +2035,55 @@ body {
   .proof-flower-grid {
     flex-direction: column;
     transform: none !important;
-    gap: 20px;
+    gap: 18px;
     padding: 10px 0;
+    width: 100%;
   }
 
   .proof-card {
     width: 100%;
-    max-width: 360px;
+    max-width: 100%;
+    min-width: 0;
     height: auto;
-    margin: 0 auto;
+    margin: 0;
     transform: none !important;
+    border-radius: 12px;
+    padding: 12px 12px 0 12px;
+    background-color: #fbf8a2;
+  }
+
+  .proof-card.card-1,
+  .proof-card.card-2,
+  .proof-card.card-3,
+  .proof-card.card-4,
+  .proof-card.card-5 {
+    transform: none !important;
+    z-index: 1;
   }
 
   .proof-card:hover,
   .proof-card:active {
-    transform: translateY(-4px) scale(1.01) !important;
+    transform: translateY(-3px) scale(1.01) !important;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
   }
 
   .proof-card-img-wrapper {
     height: 200px;
+    border-radius: 12px 12px 0 0;
   }
 
   .proof-card-body {
-    padding: 18px 16px 20px 16px;
+    padding: 16px 14px 18px 14px;
   }
 
   .proof-card-title {
-    font-size: 1.2rem;
-    margin-bottom: 6px;
+    font-size: 1.18rem;
+    margin-bottom: 5px;
   }
 
   .proof-card-subtitle {
-    font-size: 0.9rem;
-    line-height: 1.45;
+    font-size: 0.84rem;
+    line-height: 1.42;
   }
 
   /* How It Works Mobile (Left Aligned) */
@@ -1873,6 +2286,36 @@ body {
     animation: none !important;
   }
 
+  /* Card 1: Gestione Ansia & Stress - Stress -> Calma on Mobile */
+  .bento-card-1 {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .bento-card-1 .bento-visual-calm {
+    margin-top: auto;
+    margin-bottom: 4px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bento-card-1 .calm-labels {
+    font-size: 0.70rem;
+    margin-bottom: 6px;
+  }
+
+  .bento-card-1 .calm-bars {
+    height: 75px !important;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .bento-card-1 .calm-bar {
+    border-radius: 8px;
+  }
+
   /* Card 5: Burnout & Carriera - Prominent Growth Staircase on Mobile */
   .bento-card-5 {
     display: flex;
@@ -2000,27 +2443,102 @@ body {
     left: auto !important;
   }
 
+  /* ==========================================================================
+     Therapists Section Mobile
+     ========================================================================== */
   .therapists-section {
+    padding: 64px 20px;
     position: relative;
-    overflow: visible;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .therapists-container {
+    flex-direction: column !important;
+    gap: 32px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .therapists-left {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    position: relative;
+    top: auto;
+  }
+
+  .therapists-left-sticky {
+    position: static !important;
+    top: auto !important;
+    text-align: left !important;
+    align-items: flex-start !important;
+  }
+
+  .therapists-title-main {
+    font-size: clamp(34px, 8.5vw, 44px) !important;
+    text-align: left !important;
+    margin-bottom: 12px;
+    max-width: 80% !important;
+  }
+
+  .therapists-subtitle {
+    font-size: 0.98rem;
+    text-align: left !important;
+    margin: 0 0 24px 0 !important;
+    max-width: 80% !important;
+  }
+
+  .therapists-cta-wrapper {
+    justify-content: flex-start !important;
+    display: flex !important;
+  }
+
+  .therapists-right-wrapper {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    position: relative;
   }
 
   .therapists-right {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 16px;
+    width: calc(100% + 40px) !important;
+    margin: 0 -20px !important;
+    padding: 4px 20px 16px 20px !important;
     position: relative;
     z-index: 5;
+    box-sizing: border-box;
+    scrollbar-width: none;
+  }
+
+  .therapists-right::-webkit-scrollbar {
+    display: none;
   }
 
   .therapist-card {
+    flex: 0 0 82% !important;
+    width: 82% !important;
+    max-width: 310px !important;
+    min-width: 260px !important;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
     position: relative;
     z-index: 5;
     background-color: transparent !important;
+    box-sizing: border-box;
   }
 
   .therapist-image-container {
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 10;
-    border-radius: 14px;
+    border-radius: 16px;
     overflow: hidden;
     background-color: #F7F7F8;
     border: 1px solid #EDEDF0;
@@ -2032,42 +2550,305 @@ body {
     position: relative;
     z-index: 6;
     background-color: transparent !important;
+    padding: 2px 0 0 0;
+  }
+
+  .therapist-name {
+    font-size: 1.12rem !important;
+  }
+
+  .therapist-role {
+    font-size: 0.88rem !important;
   }
 
   .therapists-flower-track {
     display: block !important;
     position: absolute !important;
-    top: 0;
-    bottom: 0;
-    right: 0;
-    left: auto;
-    width: 0;
-    height: 100%;
-    pointer-events: none;
+    top: 0 !important;
+    bottom: 0 !important;
+    right: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    pointer-events: none !important;
     z-index: 1 !important;
   }
 
   .therapists-flower-sticky {
-    position: sticky !important;
-    top: 70px !important;
-    right: 0 !important;
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
     left: auto !important;
-    width: 0 !important;
+    width: 100% !important;
     height: 0 !important;
     pointer-events: none !important;
     z-index: 1 !important;
   }
 
-  /* Therapists Section: Yellow Flower, Pinned in Outer Right Margin */
+  /* Therapists Section: Yellow Flower, Anchored at Top Right Margin of Section */
   .therapists-section .interactive-brand-flower {
+    position: absolute !important;
     width: 210px !important;
     height: 210px !important;
-    top: -10px !important;
+    top: 15px !important;
     bottom: auto !important;
-    right: -125px !important;
+    right: -130px !important;
     left: auto !important;
     display: block !important;
     z-index: 1 !important;
+  }
+
+  /* ==========================================================================
+     Stories Section Mobile
+     ========================================================================== */
+  .stories-section {
+    padding: 64px 20px;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .stories-container {
+    flex-direction: column-reverse !important;
+    gap: 32px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .stories-right {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    position: relative;
+    top: auto;
+  }
+
+  .stories-right-sticky {
+    position: static !important;
+    top: auto !important;
+    text-align: left !important;
+    align-items: flex-start !important;
+  }
+
+  .stories-title-main {
+    font-size: clamp(34px, 8.5vw, 44px) !important;
+    text-align: left !important;
+    margin-bottom: 12px;
+    max-width: 80% !important;
+  }
+
+  .stories-subtitle {
+    font-size: 0.98rem;
+    text-align: left !important;
+    margin: 0 0 24px 0 !important;
+    max-width: 80% !important;
+  }
+
+  .stories-cta-wrapper {
+    justify-content: flex-start !important;
+    display: flex !important;
+  }
+
+  .stories-left-wrapper {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    position: relative;
+  }
+
+  .stories-left {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 16px;
+    width: calc(100% + 40px) !important;
+    margin: 0 -20px !important;
+    padding: 4px 20px 16px 20px !important;
+    position: relative;
+    z-index: 5;
+    box-sizing: border-box;
+    scrollbar-width: none;
+  }
+
+  .stories-left::-webkit-scrollbar {
+    display: none;
+  }
+
+  .story-card {
+    flex: 0 0 82% !important;
+    width: 82% !important;
+    max-width: 310px !important;
+    min-width: 260px !important;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    gap: 12px;
+    position: relative;
+    z-index: 5;
+    background-color: transparent !important;
+    box-sizing: border-box;
+  }
+
+  .story-image-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #F7F7F8;
+    border: 1px solid #EDEDF0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    z-index: 6;
+  }
+
+  .story-info {
+    position: relative;
+    z-index: 6;
+    background-color: transparent !important;
+  }
+
+  .story-quote {
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+
+  .story-name {
+    font-size: 0.88rem;
+  }
+
+  .stories-flower-track {
+    display: block !important;
+    position: absolute !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    right: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+  }
+
+  .stories-flower-sticky {
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    height: 0 !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+  }
+
+  /* Stories Section: Yellow Flower, Anchored at Top Right Margin of Section */
+  .stories-section .interactive-brand-flower {
+    position: absolute !important;
+    width: 210px !important;
+    height: 210px !important;
+    top: 15px !important;
+    bottom: auto !important;
+    right: -130px !important;
+    left: auto !important;
+    display: block !important;
+    z-index: 1 !important;
+  }
+
+  /* ==========================================================================
+     Mobile Carousel Controls (Centered inside section)
+     ========================================================================== */
+  .mobile-carousel-controls {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 12px;
+    width: 100%;
+    position: relative;
+    z-index: 10;
+  }
+
+  .carousel-arrow {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #F7F7F8;
+    border: 1px solid #EDEDF0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1A1A1A;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .carousel-arrow:active {
+    background-color: #EAEAEA;
+    transform: scale(0.95);
+  }
+
+  .carousel-arrow:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  .carousel-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .carousel-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #D6D6DA;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .carousel-dot.active {
+    width: 18px;
+    border-radius: 8px;
+    background-color: #1A1A1A;
+  }
+
+  /* FAQ Section Mobile */
+  .faq-section {
+    padding: 64px 20px;
+  }
+
+  .faq-container {
+    gap: 32px;
+  }
+
+  .faq-title-main {
+    font-size: clamp(34px, 8.5vw, 44px);
+  }
+
+  .faq-subtitle {
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+
+  .faq-question-btn {
+    padding: 18px 20px;
+    gap: 12px;
+  }
+
+  .faq-question-text {
+    font-size: 0.98rem;
+  }
+
+  .faq-answer-inner {
+    padding: 0 20px 18px 20px;
+  }
+
+  .faq-answer-text {
+    font-size: 0.92rem;
+    line-height: 1.6;
   }
 }
 
@@ -2081,7 +2862,9 @@ body {
   .proof-section,
   .hiw-section,
   .services-section,
-  .therapists-section {
+  .therapists-section,
+  .stories-section,
+  .faq-section {
     padding-left: 16px;
     padding-right: 16px;
   }
@@ -2094,8 +2877,11 @@ body {
   .proof-title,
   .hiw-title-main,
   .services-title-main,
-  .therapists-title-main {
+  .therapists-title-main,
+  .stories-title-main,
+  .faq-title-main {
     font-size: 34px;
   }
 }
+
 

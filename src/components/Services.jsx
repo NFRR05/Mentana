@@ -32,7 +32,7 @@ const Services = () => {
         baseRotation={20} 
         rotateDirection={1} 
         speed={0.35} 
-        color="#1A1A1A"
+        color="#fbf8a2"
       />
       <div className="services-container">
         
@@ -55,12 +55,22 @@ const Services = () => {
             <div className="bento-card-content">
               <h3 className="bento-title">Gestione Ansia & Stress</h3>
               <p className="bento-text">
-                Strumenti pratici ed esercizi guidati per ritrovare la calma e superare i momenti di sovraccarico.
+                Strumenti pratici per ritrovare la calma e superare il sovraccarico.
               </p>
             </div>
-            <div className="bento-visual-pill">
-              <span className="pill-icon">✦</span>
-              <span className="pill-text">Percorso Anti-Stress</span>
+            <div className="bento-visual-calm">
+              <div className="calm-labels">
+                <span>Tensione</span>
+                <span className="calm-labels-arrow">→</span>
+                <span>Calma</span>
+              </div>
+              <div className="calm-bars">
+                <div className="calm-bar c-bar-1"></div>
+                <div className="calm-bar c-bar-2"></div>
+                <div className="calm-bar c-bar-3"></div>
+                <div className="calm-bar c-bar-4"></div>
+                <div className="calm-bar c-bar-5"></div>
+              </div>
             </div>
           </div>
 

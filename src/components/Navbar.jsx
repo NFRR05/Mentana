@@ -70,9 +70,10 @@ const Navbar = () => {
         {/* Desktop Navigation */}
         <div className="nav-right desktop-only">
           <div className="nav-links">
+            <a href="#valori" className="nav-link">I Valori</a>
+            <a href="#how-it-works" className="nav-link">Come Funziona</a>
             <a href="#services" className="nav-link">Servizi</a>
             <a href="#terapeuti" className="nav-link">Terapeuti</a>
-            <a href="#how-it-works" className="nav-link">Come Funziona</a>
           </div>
           <button className="nav-cta">Prenota una Seduta</button>
         </div>
@@ -95,17 +96,21 @@ const Navbar = () => {
       <div className={`mobile-menu-overlay ${menuOpen ? 'is-open' : ''}`}>
         <div className="mobile-menu-content">
           <div className="mobile-menu-links">
-            <a href="#services" className="mobile-menu-link" onClick={closeMenu}>
+            <a href="#valori" className="mobile-menu-link" onClick={closeMenu}>
               <span className="mobile-link-num">01</span>
+              <span className="mobile-link-text">I Valori</span>
+            </a>
+            <a href="#how-it-works" className="mobile-menu-link" onClick={closeMenu}>
+              <span className="mobile-link-num">02</span>
+              <span className="mobile-link-text">Come Funziona</span>
+            </a>
+            <a href="#services" className="mobile-menu-link" onClick={closeMenu}>
+              <span className="mobile-link-num">03</span>
               <span className="mobile-link-text">Servizi</span>
             </a>
             <a href="#terapeuti" className="mobile-menu-link" onClick={closeMenu}>
-              <span className="mobile-link-num">02</span>
+              <span className="mobile-link-num">04</span>
               <span className="mobile-link-text">Terapeuti</span>
-            </a>
-            <a href="#how-it-works" className="mobile-menu-link" onClick={closeMenu}>
-              <span className="mobile-link-num">03</span>
-              <span className="mobile-link-text">Come Funziona</span>
             </a>
           </div>
 

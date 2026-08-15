@@ -7,6 +7,8 @@ import HowItWorks from './components/HowItWorks';
 import ProofSection from './components/ProofSection';
 import Services from './components/Services';
 import Therapists from './components/Therapists';
+import Stories from './components/Stories';
+import FAQ from './components/FAQ';
 
 function App() {
   useEffect(() => {
@@ -42,6 +44,8 @@ function App() {
       <HowItWorks />
       <Services />
       <Therapists />
+      <Stories />
+      <FAQ />
     </>
   );
 }
