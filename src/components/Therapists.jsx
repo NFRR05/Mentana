@@ -83,6 +83,7 @@ const Therapists = () => {
         <div className="therapists-right">
           {therapistsData.map((therapist) => {
             const isMale = therapist.id === 2;
+            const hasCardFlower = therapist.id !== 1; // Dott.ssa Elena Moretti uses the top section flower
             return (
               <article key={therapist.id} className="therapist-card">
                 <div className="therapist-image-container">
@@ -94,19 +95,17 @@ const Therapists = () => {
                       loading="lazy"
                     />
                   </div>
-                  <InteractiveFlower 
-                    size={160} 
-                    position={
-                      isMale 
-                        ? { top: '-38px', left: '-38px' } 
-                        : { top: '-38px', right: '-38px' }
-                    } 
-                    baseRotation={isMale ? -20 : 25} 
-                    rotateDirection={isMale ? -1 : 1} 
-                    speed={0.3} 
-                    color={isMale ? '#1A1A1A' : '#fbf8a2'}
-                    className={`therapist-card-flower flower-${isMale ? 'male' : 'female'}`}
-                  />
+                  {hasCardFlower && (
+                    <InteractiveFlower 
+                      size={160} 
+                      position={{ top: '-38px', right: '-38px' }} 
+                      baseRotation={isMale ? -20 : 25} 
+                      rotateDirection={isMale ? -1 : 1} 
+                      speed={0.3} 
+                      color={isMale ? '#1A1A1A' : '#fbf8a2'}
+                      className={`therapist-card-flower flower-${isMale ? 'male' : 'female'}`}
+                    />
+                  )}
                 </div>
                 
                 <div className="therapist-info">

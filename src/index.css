@@ -1927,15 +1927,6 @@ body {
   .therapist-card-flower {
     width: 130px !important;
     height: 130px !important;
-  }
-
-  .therapist-card-flower.flower-male {
-    top: -26px !important;
-    left: -26px !important;
-    right: auto !important;
-  }
-
-  .therapist-card-flower.flower-female {
     top: -26px !important;
     right: -26px !important;
     left: auto !important;
@@ -1946,7 +1937,7 @@ body {
     display: block !important;
     pointer-events: none !important;
     z-index: 0 !important;
-    opacity: 0.65 !important;
+    opacity: 1 !important;
   }
 
   .interactive-brand-flower svg {
