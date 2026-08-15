@@ -60,7 +60,7 @@ const HowItWorks = () => {
         <div className="hiw-header">
           <h2 className="hiw-title-main">Come Funziona</h2>
           <p className="hiw-subtitle">
-            Un percorso strutturato in tre semplici passi per offrirti il miglior supporto terapeutico, studiato su misura per te.
+            Tre semplici passi per iniziare il tuo percorso personalizzato con Mentana.
           </p>
           <div className="hiw-cta-wrapper">
             <button className="nav-cta">Inizia il tuo percorso</button>

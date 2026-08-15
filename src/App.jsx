@@ -9,7 +9,7 @@ import Services from './components/Services';
 import Therapists from './components/Therapists';
 import Stories from './components/Stories';
 import FAQ from './components/FAQ';
-import FooterVideo from './components/FooterVideo';
+import Contact from './components/Contact';
 
 function App() {
   useEffect(() => {
@@ -47,7 +47,7 @@ function App() {
       <Therapists />
       <Stories />
       <FAQ />
-      <FooterVideo />
+      <Contact />
     </>
   );
 }

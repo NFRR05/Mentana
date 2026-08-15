@@ -41,7 +41,7 @@ const FAQ = () => {
         <header className="faq-header">
           <h2 className="faq-title-main">Domande Frequenti.</h2>
           <p className="faq-subtitle">
-            Risposte chiare alle domande più comuni su come iniziare, modalità delle sedute, privacy e costi.
+            Tutto quello che c'è da sapere su sedute, privacy, costi e professionisti.
           </p>
         </header>
 

@@ -95,7 +95,7 @@ const ProofSection = () => {
             I Nostri 5 Valori.
           </h2>
           <p className="proof-subtitle">
-            Ispirati ai cinque petali del nostro simbolo: cinque pilastri etici e clinici su cui costruiamo ogni percorso di benessere e rinascita.
+            I cinque pilastri etici e clinici su cui fondiamo ogni percorso di benessere.
           </p>
           <div className="proof-cta-wrapper">
             <button className="nav-cta proof-cta">Scopri il Nostro Metodo</button>

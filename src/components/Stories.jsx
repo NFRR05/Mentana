@@ -4,21 +4,24 @@ import InteractiveFlower from './InteractiveFlower';
 const storiesData = [
   {
     id: 1,
-    tag: 'Burnout & Gestione Ansia • 12 Sedute',
+    tagCategory: 'Burnout & Gestione Ansia',
+    tagDuration: ' • 12 Sedute',
     name: 'Matteo, 32 anni',
     quote: '«Mi sentivo costantemente sopraffatto dal lavoro e intrappolato in un’ansia da prestazione soffocante. Con Mentana ho imparato a ricalibrare i miei ritmi e a dare valore al mio tempo senza sensi di colpa.»',
     image: '/story1.jpg'
   },
   {
     id: 2,
-    tag: 'Terapia di Coppia • 8 Mesi di Percorso',
+    tagCategory: 'Terapia di Coppia',
+    tagDuration: ' • 8 Mesi di Percorso',
     name: 'Giulia e Andrea, 29 e 31 anni',
     quote: '«Eravamo bloccati in dinamiche di incomunicabilità e distacco. La terapia ci ha fornito gli strumenti per ascoltarci davvero senza giudizio, riscoprendo la complicità e la voglia di costruire insieme.»',
     image: '/story2.jpg'
   },
   {
     id: 3,
-    tag: 'Crescita Personale • 6 Mesi di Percorso',
+    tagCategory: 'Crescita Personale',
+    tagDuration: ' • 6 Mesi di Percorso',
     name: 'Sara, 26 anni',
     quote: '«Gli attacchi di panico avevano ristretto i confini della mia vita quotidiana. Oggi ho gli strumenti concreti per accogliere le mie emozioni con delicatezza e vivere ogni giorno con una ritrovata serenità.»',
     image: '/story3.jpg'
@@ -108,7 +111,10 @@ const Stories = () => {
                 </div>
                 
                 <div className="story-info">
-                  <span className="story-tag">{story.tag}</span>
+                  <span className="story-tag">
+                    <span className="story-tag-category">{story.tagCategory}</span>
+                    <span className="story-tag-duration">{story.tagDuration}</span>
+                  </span>
                   <p className="story-quote">{story.quote}</p>
                   <h3 className="story-name">{story.name}</h3>
                 </div>
@@ -161,7 +167,7 @@ const Stories = () => {
             </h2>
             
             <p className="stories-subtitle">
-              Ogni percorso terapeutico è uno sbocciare unico. Dalle fragilità alla consapevolezza, ecco come le persone che hanno scelto Mentana hanno ritrovato equilibrio, serenità e fiducia nel proprio domani.
+              Esperienze autentiche di chi ha scelto Mentana per ritrovare equilibrio e serenità.
             </p>
 
             <div className="stories-cta-wrapper">

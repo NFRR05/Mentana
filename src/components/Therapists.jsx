@@ -93,7 +93,7 @@ const Therapists = () => {
             </h2>
             
             <p className="therapists-subtitle">
-              Selezioniamo con cura solo psicoterapeuti e psichiatri abilitati con comprovata esperienza clinica, per offrirti un supporto empatico, scientifico e su misura.
+              Professionisti selezionati e abilitati, per un percorso clinico empatico e su misura.
             </p>
 
             <div className="therapists-cta-wrapper">
