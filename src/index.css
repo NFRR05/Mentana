@@ -41,7 +41,11 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 0 40px;
-  background-color: transparent;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
   position: fixed;
   width: 100%;
   top: 0;
@@ -50,16 +54,16 @@ body {
   opacity: 0;
   animation: fadeUpHero 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   animation-delay: 0.1s;
-  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease;
+  transition: color 0.3s ease;
 }
 
-/* Navbar Scrolled State (Past Hero on White Background) */
+/* Navbar Scrolled State (Past Hero - Always Transparent Background, Black Elements) */
 .navbar.is-scrolled {
-  background-color: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 .navbar.is-scrolled .nav-brand-name {
@@ -1302,12 +1306,25 @@ body {
 .therapist-image-container {
   position: relative;
   width: 100%;
+  overflow: visible;
+}
+
+.therapist-image-inner {
+  position: relative;
+  width: 100%;
   aspect-ratio: 16 / 9;
   border-radius: 16px;
   overflow: hidden;
   background-color: #F7F7F8;
   border: 1px solid #EDEDF0;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  z-index: 2;
+}
+
+.therapist-card-flower {
+  z-index: 1 !important;
+  pointer-events: none !important;
+  filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.08));
 }
 
 .therapist-img {
@@ -1888,8 +1905,29 @@ body {
   }
 
   .therapist-image-container {
+    overflow: visible;
+  }
+
+  .therapist-image-inner {
     aspect-ratio: 16 / 10;
     border-radius: 14px;
+  }
+
+  .therapist-card-flower {
+    width: 130px !important;
+    height: 130px !important;
+  }
+
+  .therapist-card-flower.flower-male {
+    top: -26px !important;
+    left: -26px !important;
+    right: auto !important;
+  }
+
+  .therapist-card-flower.flower-female {
+    top: -26px !important;
+    right: -26px !important;
+    left: auto !important;
   }
 
   /* Rotating Brand Flowers on Mobile (Near Top Area, Right-Side Peeking) */

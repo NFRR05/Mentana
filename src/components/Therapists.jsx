@@ -55,7 +55,7 @@ const Therapists = () => {
             baseRotation={-25} 
             rotateDirection={-1} 
             speed={0.3} 
-            color="#fbf8a2"
+            color="#1A1A1A"
           />
         </div>
       </div>
@@ -81,23 +81,41 @@ const Therapists = () => {
 
         {/* Right Scrolling Column */}
         <div className="therapists-right">
-          {therapistsData.map((therapist) => (
-            <article key={therapist.id} className="therapist-card">
-              <div className="therapist-image-container">
-                <img 
-                  src={therapist.image} 
-                  alt={therapist.name} 
-                  className="therapist-img" 
-                  loading="lazy"
-                />
-              </div>
-              
-              <div className="therapist-info">
-                <h3 className="therapist-name">{therapist.name}</h3>
-                <p className="therapist-role">{therapist.role}</p>
-              </div>
-            </article>
-          ))}
+          {therapistsData.map((therapist) => {
+            const isMale = therapist.id === 2;
+            return (
+              <article key={therapist.id} className="therapist-card">
+                <div className="therapist-image-container">
+                  <div className="therapist-image-inner">
+                    <img 
+                      src={therapist.image} 
+                      alt={therapist.name} 
+                      className="therapist-img" 
+                      loading="lazy"
+                    />
+                  </div>
+                  <InteractiveFlower 
+                    size={160} 
+                    position={
+                      isMale 
+                        ? { top: '-38px', left: '-38px' } 
+                        : { top: '-38px', right: '-38px' }
+                    } 
+                    baseRotation={isMale ? -20 : 25} 
+                    rotateDirection={isMale ? -1 : 1} 
+                    speed={0.3} 
+                    color={isMale ? '#1A1A1A' : '#fbf8a2'}
+                    className={`therapist-card-flower flower-${isMale ? 'male' : 'female'}`}
+                  />
+                </div>
+                
+                <div className="therapist-info">
+                  <h3 className="therapist-name">{therapist.name}</h3>
+                  <p className="therapist-role">{therapist.role}</p>
+                </div>
+              </article>
+            );
+          })}
         </div>
 
       </div>
