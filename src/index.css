@@ -1757,6 +1757,43 @@ body {
 }
 
 /* ==========================================================================
+   Footer Video Section (Bottom Full-Width)
+   ========================================================================== */
+
+.footer-video-section {
+  width: 100%;
+  background-color: var(--bg-color);
+  padding: 0;
+  margin: 0;
+  display: block;
+  overflow: hidden;
+  position: relative;
+  line-height: 0;
+}
+
+.footer-video-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  display: block;
+  line-height: 0;
+}
+
+.footer-video-player {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0;
+  object-fit: cover;
+  display: block;
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
+  background-color: transparent;
+}
+
+/* ==========================================================================
    Large Interactive Brand Flowers (Background Watermarks & Cutouts)
    ========================================================================== */
 
@@ -2867,6 +2904,10 @@ body {
   .faq-section {
     padding-left: 16px;
     padding-right: 16px;
+  }
+
+  .footer-video-section {
+    padding: 0 !important;
   }
 
   .hero-headline {
