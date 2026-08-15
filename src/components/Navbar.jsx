@@ -19,7 +19,7 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className="navbar">
+      <nav className={`navbar ${menuOpen ? 'menu-open' : ''}`}>
         <a href="#" className="nav-brand" onClick={closeMenu}>
           <img src="/logo-mentana.svg" alt="Mentana" className="nav-logo" />
           <span className="nav-brand-name">Mentana</span>
@@ -41,11 +41,11 @@ const Navbar = () => {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? "Chiudi menu" : "Apri menu"}
         >
-          {menuOpen ? <X size={26} color="white" /> : <Menu size={26} color="white" />}
+          {menuOpen ? <X size={28} color="#1A1A1A" /> : <Menu size={28} color="white" />}
         </button>
       </nav>
 
-      {/* Fullscreen Mobile Menu Overlay */}
+      {/* Fullscreen Mobile Menu Overlay (White) */}
       <div className={`mobile-menu-overlay ${menuOpen ? 'is-open' : ''}`}>
         <div className="mobile-menu-content">
           <div className="mobile-menu-links">
@@ -67,9 +67,6 @@ const Navbar = () => {
             <button className="mobile-menu-cta" onClick={closeMenu}>
               Prenota una Seduta
             </button>
-            <p className="mobile-menu-tagline">
-              Mentana • Il tuo percorso verso il benessere mentale
-            </p>
           </div>
         </div>
       </div>

@@ -170,39 +170,44 @@ body {
 /* Mobile Hamburger Button */
 .mobile-hamburger-btn {
   display: none;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-radius: 10px;
-  width: 42px;
-  height: 42px;
+  background: transparent;
+  border: none;
+  width: 44px;
+  height: 44px;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   z-index: 105;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  padding: 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .mobile-hamburger-btn:active {
-  transform: scale(0.92);
-  background: rgba(255, 255, 255, 0.2);
+  transform: scale(0.9);
+  opacity: 0.75;
 }
 
-/* Fullscreen Mobile Menu Overlay */
+/* Navbar appearance when mobile menu is open */
+.navbar.menu-open .nav-brand {
+  color: #1A1A1A;
+}
+
+.navbar.menu-open .nav-logo {
+  filter: brightness(0);
+}
+
+/* Fullscreen Mobile Menu Overlay (Clean White Style) */
 .mobile-menu-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(14, 20, 28, 0.97);
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
+  background: #FFFFFF;
   z-index: 95;
   display: flex;
   flex-direction: column;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(-12px);
-  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(-8px);
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .mobile-menu-overlay.is-open {
@@ -216,56 +221,56 @@ body {
   flex-direction: column;
   justify-content: space-between;
   height: 100%;
-  padding: calc(var(--nav-height) + 24px) 24px 36px 24px;
+  padding: calc(var(--nav-height) + 20px) 24px 36px 24px;
 }
 
 .mobile-menu-links {
   display: flex;
   flex-direction: column;
   gap: 0;
-  margin-top: 20px;
+  margin-top: 10px;
 }
 
 .mobile-menu-link {
   display: flex;
   align-items: baseline;
   gap: 16px;
-  padding: 18px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px 0;
+  border-bottom: 1px solid #EDEDED;
   text-decoration: none;
   transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
 .mobile-menu-link:active {
   transform: translateX(6px);
-  opacity: 0.8;
+  opacity: 0.7;
 }
 
 .mobile-link-num {
   font-family: 'Inter', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: #fbf8a2;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1A1A1A;
 }
 
 .mobile-link-text {
   font-family: 'Instrument Serif', serif;
-  font-size: 2.6rem;
+  font-size: 2.8rem;
   font-style: italic;
-  color: #FFFFFF;
+  color: #1A1A1A;
   line-height: 1;
 }
 
 .mobile-menu-footer {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 0;
   margin-top: auto;
 }
 
 .mobile-menu-cta {
-  background-color: #fbf8a2;
-  color: #1A1A1A;
+  background-color: #1A1A1A;
+  color: #FFFFFF;
   border: none;
   border-radius: 12px;
   height: 52px;
@@ -300,8 +305,8 @@ body {
 
 .mobile-menu-cta:hover,
 .mobile-menu-cta:active {
-  background-color: #FFFFFF;
-  color: #1A1A1A;
+  background-color: #333333;
+  color: #FFFFFF;
 }
 
 .mobile-menu-cta:hover::before,
@@ -309,14 +314,6 @@ body {
   margin-right: 8px;
   opacity: 1;
   transform: translateX(0) rotate(0deg);
-}
-
-.mobile-menu-tagline {
-  font-family: 'Inter', sans-serif;
-  font-size: 0.85rem;
-  color: #888888;
-  text-align: center;
-  line-height: 1.4;
 }
 
 /* Hero Styles */
@@ -377,23 +374,15 @@ body {
 }
 
 .hero-payoff {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 0.82rem;
+  gap: 8px;
+  font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   margin-top: 80px;
   margin-bottom: 12px;
-  padding: 8px 18px;
-  border-radius: 30px;
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  width: fit-content;
   opacity: 0;
   animation: fadeUpHero 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   animation-delay: 0.2s;
@@ -768,7 +757,7 @@ body {
   object-fit: cover;
 }
 
-/* Card 5: Wave */
+/* Card 5: Wave / Growth Staircase */
 .bento-visual-wave {
   display: flex;
   align-items: flex-end;
@@ -777,24 +766,49 @@ body {
   margin-top: 20px;
 }
 
+@keyframes growthStaircase1 {
+  0%, 25% { height: 25%; }
+  45%, 75% { height: 25%; }
+  92%, 100% { height: 25%; }
+}
+
+@keyframes growthStaircase2 {
+  0%, 25% { height: 25%; }
+  45%, 75% { height: 42%; }
+  92%, 100% { height: 25%; }
+}
+
+@keyframes growthStaircase3 {
+  0%, 25% { height: 25%; }
+  45%, 75% { height: 60%; }
+  92%, 100% { height: 25%; }
+}
+
+@keyframes growthStaircase4 {
+  0%, 25% { height: 25%; }
+  45%, 75% { height: 80%; }
+  92%, 100% { height: 25%; }
+}
+
+@keyframes growthStaircase5 {
+  0%, 25% { height: 25%; }
+  45%, 75% { height: 100%; }
+  92%, 100% { height: 25%; }
+}
+
 .wave-bar {
   flex: 1;
   background-color: #1A1A1A;
-  border-radius: 10px;
-  transition: height 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 8px;
+  height: 25%;
+  transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.bar-1 { height: 35%; }
-.bar-2 { height: 65%; }
-.bar-3 { height: 100%; }
-.bar-4 { height: 50%; }
-.bar-5 { height: 80%; }
-
-.bento-card-5:hover .bar-1 { height: 60%; }
-.bento-card-5:hover .bar-2 { height: 90%; }
-.bento-card-5:hover .bar-3 { height: 45%; }
-.bento-card-5:hover .bar-4 { height: 95%; }
-.bento-card-5:hover .bar-5 { height: 55%; }
+.bar-1 { animation: growthStaircase1 4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.bar-2 { animation: growthStaircase2 4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.bar-3 { animation: growthStaircase3 4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.bar-4 { animation: growthStaircase4 4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.bar-5 { animation: growthStaircase5 4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
 
 /* Card 4: Floating Image Cards */
 .bento-visual-cards {
@@ -1449,8 +1463,8 @@ body {
   /* Swapped order: Headline (1), Subtext (2), CTA Button (3) */
   .hero-headline {
     order: 1;
-    font-size: clamp(38px, 10vw, 50px);
-    line-height: 1.12;
+    font-size: clamp(46px, 12vw, 58px);
+    line-height: 1.08;
     max-width: 100%;
     margin-top: 8px;
     text-align: left !important;
@@ -1631,7 +1645,7 @@ body {
     display: none;
   }
 
-  /* Services Mobile (Left Aligned, Equal Card Heights) */
+  /* Services Mobile (Left Aligned, Equal Card Heights, No Click Effects) */
   .services-section {
     padding: 64px 20px;
   }
@@ -1679,9 +1693,23 @@ body {
     overflow: hidden;
   }
 
-  .bento-card:hover,
-  .bento-card:active {
-    transform: none;
+  /* Disable on-click / active / hover transformations on mobile services */
+  .services-section .bento-card:hover,
+  .services-section .bento-card:active,
+  .services-section .bento-card:focus,
+  .services-section .bento-card-1:hover,
+  .services-section .bento-card-1:active,
+  .services-section .bento-card-2:hover,
+  .services-section .bento-card-2:active,
+  .services-section .bento-card-3:hover,
+  .services-section .bento-card-3:active,
+  .services-section .bento-card-4:hover,
+  .services-section .bento-card-4:active,
+  .services-section .bento-card-5:hover,
+  .services-section .bento-card-5:active {
+    transform: none !important;
+    box-shadow: none !important;
+    border-color: #EDEDF0 !important;
   }
 
   .bento-title {
@@ -1719,42 +1747,35 @@ body {
     text-shadow: 0 1px 10px rgba(255, 255, 255, 0.9), 0 2px 4px rgba(255, 255, 255, 0.7);
   }
 
-  /* Card 4: Relazioni di Coppia - Visible Floating Moving Cards */
+  /* Card 4: Relazioni di Coppia - Static, Partially Hidden in Bottom */
   .bento-visual-cards {
     display: flex !important;
     gap: 12px;
     margin-top: auto;
     position: relative;
-    bottom: -16px;
+    bottom: -40px;
     z-index: 2;
     width: 100%;
-    height: 120px;
+    height: 130px;
   }
 
   .floating-card {
-    height: 115px;
+    height: 125px;
     flex: 1;
-    border-radius: 10px;
+    border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    animation: none !important;
   }
 
   .floating-card.card-a {
-    animation: floatMobileCardA 3.5s ease-in-out infinite alternate;
+    transform: rotate(-6deg) translateY(0px) !important;
+    animation: none !important;
   }
 
   .floating-card.card-b {
-    animation: floatMobileCardB 3.5s ease-in-out infinite 0.6s alternate;
-  }
-
-  @keyframes floatMobileCardA {
-    0% { transform: rotate(-5deg) translateY(6px); }
-    100% { transform: rotate(-1deg) translateY(-14px) scale(1.02); }
-  }
-
-  @keyframes floatMobileCardB {
-    0% { transform: rotate(5deg) translateY(12px); }
-    100% { transform: rotate(1deg) translateY(-8px) scale(1.02); }
+    transform: rotate(5deg) translateY(10px) !important;
+    animation: none !important;
   }
 
   .bento-visual-stacked {
@@ -1828,7 +1849,8 @@ body {
   }
 
   .hero-headline {
-    font-size: 34px;
+    font-size: clamp(40px, 11vw, 48px);
+    line-height: 1.08;
   }
 
   .proof-title,
