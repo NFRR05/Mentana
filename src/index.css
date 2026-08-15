@@ -2009,8 +2009,37 @@ body {
   }
 
   .therapists-section {
-    overflow: hidden;
     position: relative;
+    overflow: visible;
+  }
+
+  .therapists-right {
+    position: relative;
+    z-index: 5;
+  }
+
+  .therapist-card {
+    position: relative;
+    z-index: 5;
+    background-color: #FFFFFF;
+  }
+
+  .therapist-image-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: #F7F7F8;
+    border: 1px solid #EDEDF0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    z-index: 6;
+  }
+
+  .therapist-info {
+    position: relative;
+    z-index: 6;
+    background-color: #FFFFFF;
   }
 
   .therapists-flower-track {
@@ -2023,28 +2052,30 @@ body {
     width: 0;
     height: 100%;
     pointer-events: none;
-    z-index: 1;
+    z-index: 1 !important;
   }
 
   .therapists-flower-sticky {
     position: sticky !important;
-    top: 100px !important;
+    top: 70px !important;
     right: 0 !important;
     left: auto !important;
     width: 0 !important;
     height: 0 !important;
     pointer-events: none !important;
+    z-index: 1 !important;
   }
 
-  /* Therapists Section: Yellow Flower, Sticky on Scroll */
+  /* Therapists Section: Yellow Flower, Pinned in place while cards scroll over it */
   .therapists-section .interactive-brand-flower {
-    width: 220px !important;
-    height: 220px !important;
+    width: 230px !important;
+    height: 230px !important;
     top: 0px !important;
     bottom: auto !important;
     right: -85px !important;
     left: auto !important;
     display: block !important;
+    z-index: 1 !important;
   }
 }
 

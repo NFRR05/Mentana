@@ -8,28 +8,37 @@ const Navbar = () => {
   const lastScrollY = useRef(0);
 
   useEffect(() => {
+    let ticking = false;
+
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      const heroElement = document.querySelector('.hero-wrapper') || document.querySelector('.hero-container');
-      const heroHeight = heroElement ? heroElement.offsetHeight - 80 : 500;
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const currentScrollY = window.scrollY;
+          const heroElement = document.querySelector('.hero-wrapper') || document.querySelector('.hero-container');
+          const heroHeight = heroElement ? heroElement.offsetHeight - 90 : 450;
 
-      const pastHero = currentScrollY > heroHeight;
-      setIsScrolled(pastHero);
+          const pastHero = currentScrollY > heroHeight;
+          setIsScrolled(pastHero);
 
-      if (pastHero && !menuOpen) {
-        // Scrolling down -> hide navbar
-        if (currentScrollY > lastScrollY.current + 8 && currentScrollY > heroHeight + 40) {
-          setIsHidden(true);
-        } 
-        // Scrolling up -> show navbar
-        else if (currentScrollY < lastScrollY.current - 6) {
-          setIsHidden(false);
-        }
-      } else {
-        setIsHidden(false);
+          const delta = currentScrollY - lastScrollY.current;
+
+          if (pastHero && !menuOpen) {
+            if (delta > 2 && currentScrollY > heroHeight + 20) {
+              // Scrolling down -> hide navbar
+              setIsHidden(true);
+            } else if (delta < -2) {
+              // Scrolling up -> show navbar
+              setIsHidden(false);
+            }
+          } else {
+            setIsHidden(false);
+          }
+
+          lastScrollY.current = Math.max(0, currentScrollY);
+          ticking = false;
+        });
+        ticking = true;
       }
-
-      lastScrollY.current = currentScrollY;
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });

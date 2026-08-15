@@ -54,7 +54,7 @@ const Therapists = () => {
             position={{ top: '0px', left: '-230px' }} 
             baseRotation={-25} 
             rotateDirection={-1} 
-            speed={0.45} 
+            speed={0.35} 
             color="#fbf8a2"
           />
         </div>
