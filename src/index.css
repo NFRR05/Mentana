@@ -1620,14 +1620,14 @@ body {
     font-size: clamp(34px, 8.5vw, 44px);
     text-align: left !important;
     margin: 0 0 14px 0 !important;
-    max-width: 100% !important;
+    max-width: 80% !important;
   }
 
   .proof-subtitle {
     font-size: 0.98rem;
     text-align: left !important;
     margin: 0 0 24px 0 !important;
-    max-width: 100% !important;
+    max-width: 80% !important;
   }
 
   .proof-cta-wrapper {
@@ -1688,13 +1688,14 @@ body {
     font-size: clamp(34px, 8.5vw, 44px);
     margin-bottom: 12px;
     text-align: left !important;
+    max-width: 80% !important;
   }
 
   .hiw-subtitle {
     font-size: 0.98rem;
     margin: 0 0 24px 0 !important;
     text-align: left !important;
-    max-width: 100% !important;
+    max-width: 80% !important;
   }
 
   .hiw-cta-wrapper {
@@ -1753,13 +1754,14 @@ body {
     font-size: clamp(34px, 8.5vw, 44px);
     margin-bottom: 12px;
     text-align: left !important;
+    max-width: 80% !important;
   }
 
   .services-subtitle {
     font-size: 0.98rem;
     margin: 0 0 24px 0 !important;
     text-align: left !important;
-    max-width: 100% !important;
+    max-width: 80% !important;
   }
 
   .services-cta-wrapper {
@@ -1912,13 +1914,14 @@ body {
     font-size: clamp(34px, 8.5vw, 44px);
     text-align: left !important;
     margin-bottom: 12px;
+    max-width: 80% !important;
   }
 
   .therapists-subtitle {
     font-size: 0.98rem;
     text-align: left !important;
     margin: 0 0 24px 0 !important;
-    max-width: 100% !important;
+    max-width: 80% !important;
   }
 
   .therapists-cta-wrapper {
@@ -1934,18 +1937,7 @@ body {
     font-size: 0.88rem;
   }
 
-  .therapist-image-container {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    border-radius: 14px;
-    overflow: hidden;
-    background-color: #F7F7F8;
-    border: 1px solid #EDEDF0;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
-  }
-
-  /* Rotating Brand Flowers on Mobile (All Yellow #fbf8a2, Near Top Area) */
+  /* Rotating Brand Flowers on Mobile (All Yellow #fbf8a2, Marginal Peeking - Zero Text Overlap) */
   .interactive-brand-flower {
     display: block !important;
     pointer-events: none !important;
@@ -1968,13 +1960,13 @@ body {
     position: relative;
   }
 
-  /* Proof Section: Yellow Flower on Mobile, Top Right */
+  /* Proof Section: Yellow Flower on Mobile, Outer Right Margin */
   .proof-section .interactive-brand-flower {
-    width: 220px !important;
-    height: 220px !important;
-    top: 25px !important;
+    width: 210px !important;
+    height: 210px !important;
+    top: 15px !important;
     bottom: auto !important;
-    right: -90px !important;
+    right: -130px !important;
     left: auto !important;
   }
 
@@ -1983,13 +1975,13 @@ body {
     position: relative;
   }
 
-  /* How It Works: Yellow Flower on Mobile, Top Right */
+  /* How It Works: Yellow Flower on Mobile, Outer Right Margin */
   .hiw-section .interactive-brand-flower {
-    width: 220px !important;
-    height: 220px !important;
-    top: 20px !important;
+    width: 210px !important;
+    height: 210px !important;
+    top: 15px !important;
     bottom: auto !important;
-    right: -90px !important;
+    right: -130px !important;
     left: auto !important;
   }
 
@@ -1998,13 +1990,13 @@ body {
     position: relative;
   }
 
-  /* Services Section: Yellow Flower on Mobile, Top Right */
+  /* Services Section: Yellow Flower on Mobile, Outer Right Margin */
   .services-section .interactive-brand-flower {
-    width: 220px !important;
-    height: 220px !important;
-    top: 25px !important;
+    width: 210px !important;
+    height: 210px !important;
+    top: 15px !important;
     bottom: auto !important;
-    right: -90px !important;
+    right: -130px !important;
     left: auto !important;
   }
 
@@ -2021,7 +2013,7 @@ body {
   .therapist-card {
     position: relative;
     z-index: 5;
-    background-color: #FFFFFF;
+    background-color: transparent !important;
   }
 
   .therapist-image-container {
@@ -2039,7 +2031,7 @@ body {
   .therapist-info {
     position: relative;
     z-index: 6;
-    background-color: #FFFFFF;
+    background-color: transparent !important;
   }
 
   .therapists-flower-track {
@@ -2066,13 +2058,13 @@ body {
     z-index: 1 !important;
   }
 
-  /* Therapists Section: Yellow Flower, Pinned in place while cards scroll over it */
+  /* Therapists Section: Yellow Flower, Pinned in Outer Right Margin */
   .therapists-section .interactive-brand-flower {
-    width: 230px !important;
-    height: 230px !important;
-    top: 0px !important;
+    width: 210px !important;
+    height: 210px !important;
+    top: -10px !important;
     bottom: auto !important;
-    right: -85px !important;
+    right: -125px !important;
     left: auto !important;
     display: block !important;
     z-index: 1 !important;
