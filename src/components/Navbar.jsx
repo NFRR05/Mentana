@@ -3,6 +3,19 @@ import { Menu, X } from 'lucide-react';
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const heroElement = document.querySelector('.hero-wrapper') || document.querySelector('.hero-container');
+      const heroHeight = heroElement ? heroElement.offsetHeight - 80 : 500;
+      setIsScrolled(window.scrollY > heroHeight);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useEffect(() => {
     if (menuOpen) {
@@ -19,7 +32,7 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className={`navbar ${menuOpen ? 'menu-open' : ''}`}>
+      <nav className={`navbar ${isScrolled ? 'is-scrolled' : ''} ${menuOpen ? 'menu-open' : ''}`}>
         <a href="#" className="nav-brand" onClick={closeMenu}>
           <img src="/logo-mentana.svg" alt="Mentana" className="nav-logo" />
           <span className="nav-brand-name">Mentana</span>
@@ -29,8 +42,8 @@ const Navbar = () => {
         <div className="nav-right desktop-only">
           <div className="nav-links">
             <a href="#services" className="nav-link">Servizi</a>
-            <a href="#therapists" className="nav-link">Terapeuti</a>
-            <a href="#about" className="nav-link">Chi Siamo</a>
+            <a href="#terapeuti" className="nav-link">Terapeuti</a>
+            <a href="#how-it-works" className="nav-link">Come Funziona</a>
           </div>
           <button className="nav-cta">Prenota una Seduta</button>
         </div>
@@ -41,7 +54,11 @@ const Navbar = () => {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? "Chiudi menu" : "Apri menu"}
         >
-          {menuOpen ? <X size={28} color="#1A1A1A" /> : <Menu size={28} color="white" />}
+          {menuOpen ? (
+            <X size={28} color="#1A1A1A" />
+          ) : (
+            <Menu size={28} color={isScrolled ? "#1A1A1A" : "white"} />
+          )}
         </button>
       </nav>
 
@@ -53,13 +70,13 @@ const Navbar = () => {
               <span className="mobile-link-num">01</span>
               <span className="mobile-link-text">Servizi</span>
             </a>
-            <a href="#therapists" className="mobile-menu-link" onClick={closeMenu}>
+            <a href="#terapeuti" className="mobile-menu-link" onClick={closeMenu}>
               <span className="mobile-link-num">02</span>
               <span className="mobile-link-text">Terapeuti</span>
             </a>
-            <a href="#about" className="mobile-menu-link" onClick={closeMenu}>
+            <a href="#how-it-works" className="mobile-menu-link" onClick={closeMenu}>
               <span className="mobile-link-num">03</span>
-              <span className="mobile-link-text">Chi Siamo</span>
+              <span className="mobile-link-text">Come Funziona</span>
             </a>
           </div>
 
