@@ -63,7 +63,11 @@ const Therapists = () => {
     const container = cardsContainerRef.current;
     const cards = container.querySelectorAll('.therapist-card');
     if (cards[idx]) {
-      cards[idx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      const targetScroll = cards[idx].offsetLeft - container.offsetLeft;
+      container.scrollTo({
+        left: targetScroll,
+        behavior: 'smooth'
+      });
     }
     setActiveTherapistIndex(idx);
   };

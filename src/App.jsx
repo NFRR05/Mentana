@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import Navbar from './components/Navbar';
@@ -10,8 +10,20 @@ import Therapists from './components/Therapists';
 import Stories from './components/Stories';
 import FAQ from './components/FAQ';
 import Contact from './components/Contact';
+import NotFound from './components/NotFound';
 
 function App() {
+  const [currentPath, setCurrentPath] = useState(window.location.pathname);
+
+  useEffect(() => {
+    const handleLocationChange = () => {
+      setCurrentPath(window.location.pathname);
+    };
+
+    window.addEventListener('popstate', handleLocationChange);
+    return () => window.removeEventListener('popstate', handleLocationChange);
+  }, []);
+
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.2,
@@ -35,7 +47,15 @@ function App() {
       cancelAnimationFrame(rafId);
       lenis.destroy();
     };
-  }, []);
+  }, [currentPath]);
+
+  // Route matching: if route is not home, show custom 404 page
+  const normalizedPath = currentPath.toLowerCase().replace(/\/+$/, '') || '/';
+  const isHome = normalizedPath === '/' || normalizedPath === '/index.html';
+
+  if (!isHome) {
+    return <NotFound />;
+  }
 
   return (
     <>
