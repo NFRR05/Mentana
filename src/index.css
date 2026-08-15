@@ -743,7 +743,7 @@ body {
 .bento-visual-orbit {
   position: relative;
   width: 100%;
-  height: 110px;
+  height: 120px;
   margin-top: auto;
   display: flex;
   align-items: flex-end;
@@ -753,11 +753,11 @@ body {
 
 .orbit-track-arc {
   position: absolute;
-  bottom: -85px;
+  bottom: -90px;
   left: 50%;
-  width: 170px;
-  height: 170px;
-  margin-left: -85px;
+  width: 180px;
+  height: 180px;
+  margin-left: -90px;
   border-radius: 50%;
   border: 1.5px dashed rgba(26, 26, 26, 0.16);
   pointer-events: none;
@@ -765,7 +765,7 @@ body {
 
 .orbit-center {
   position: absolute;
-  bottom: -12px;
+  bottom: -15px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 5;
@@ -776,8 +776,8 @@ body {
 
 .orbit-pulse {
   position: absolute;
-  width: 50px;
-  height: 50px;
+  width: 68px;
+  height: 68px;
   border-radius: 50%;
   background: rgba(251, 248, 162, 0.8);
   animation: pulseGlow 2.6s ease-in-out infinite;
@@ -797,12 +797,12 @@ body {
 
 .orbit-center-badge {
   position: relative;
-  width: 44px;
-  height: 44px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   background: #FFFFFF;
   border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.09);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -810,39 +810,29 @@ body {
 }
 
 .orbit-center-icon {
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
 }
 
 .orbit-ring {
   position: absolute;
-  bottom: -85px;
+  bottom: -90px;
   left: 50%;
-  width: 170px;
-  height: 170px;
-  margin-left: -85px;
+  width: 180px;
+  height: 180px;
+  margin-left: -90px;
   border-radius: 50%;
-  animation: orbitSpin 16s linear infinite;
   pointer-events: none;
-}
-
-@keyframes orbitSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 .orbit-item {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 28px;
-  height: 28px;
-  margin: -14px 0 0 -14px;
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -850,18 +840,18 @@ body {
   color: #1A1A1A;
   fill: #1A1A1A;
   filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.1));
-  transition: transform 0.25s ease, filter 0.25s ease;
+  transition: filter 0.25s ease;
   pointer-events: auto;
   cursor: pointer;
-  animation: counterSpin 16s linear infinite;
+  animation: orbitMotionDesktop 16s linear infinite;
 }
 
-@keyframes counterSpin {
+@keyframes orbitMotionDesktop {
   from {
-    transform: rotate(var(--angle)) translateY(-85px) rotate(calc(-1 * var(--angle) - 0deg));
+    transform: rotate(var(--angle)) translateY(-90px) rotate(calc(-1 * var(--angle)));
   }
   to {
-    transform: rotate(var(--angle)) translateY(-85px) rotate(calc(-1 * var(--angle) - 360deg));
+    transform: rotate(calc(var(--angle) + 360deg)) translateY(-90px) rotate(calc(-1 * (var(--angle) + 360deg)));
   }
 }
 
@@ -1837,12 +1827,18 @@ body {
   box-sizing: border-box;
 }
 
+.contact-section .interactive-brand-flower {
+  z-index: 4 !important;
+}
+
 .contact-container {
   width: 100%;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
+  position: relative;
+  z-index: 2;
 }
 
 .contact-header {
@@ -1883,6 +1879,7 @@ body {
   padding: 48px 24px 100px 24px;
   box-sizing: border-box;
   overflow: hidden;
+  z-index: 1;
 }
 
 .contact-video-bg {
@@ -1905,7 +1902,7 @@ body {
 
 .contact-card {
   position: relative;
-  z-index: 2;
+  z-index: 6;
   width: 100%;
   max-width: 680px;
   background-color: #fbf8a2;
@@ -2688,7 +2685,7 @@ body {
   }
 
   .bento-card-1 .bento-visual-orbit {
-    height: 105px !important;
+    height: 140px !important;
     margin-top: auto;
     margin-bottom: 0;
     width: 100%;
@@ -2699,51 +2696,56 @@ body {
   }
 
   .bento-card-1 .orbit-track-arc {
-    width: 150px !important;
-    height: 150px !important;
-    bottom: -75px !important;
+    width: 240px !important;
+    height: 240px !important;
+    bottom: -120px !important;
     left: 50% !important;
-    margin-left: -75px !important;
+    margin-left: -120px !important;
   }
 
   .bento-card-1 .orbit-ring {
-    width: 150px !important;
-    height: 150px !important;
-    bottom: -75px !important;
+    width: 240px !important;
+    height: 240px !important;
+    bottom: -120px !important;
     left: 50% !important;
-    margin-left: -75px !important;
+    margin-left: -120px !important;
   }
 
   .bento-card-1 .orbit-item {
-    width: 24px !important;
-    height: 24px !important;
-    margin: -12px 0 0 -12px !important;
-    animation: counterSpinMobile 16s linear infinite !important;
+    width: 28px !important;
+    height: 28px !important;
+    margin: -14px 0 0 -14px !important;
+    animation: orbitMotionMobile 16s linear infinite !important;
   }
 
-  @keyframes counterSpinMobile {
+  @keyframes orbitMotionMobile {
     from {
-      transform: rotate(var(--angle)) translateY(-75px) rotate(calc(-1 * var(--angle) - 0deg));
+      transform: rotate(var(--angle)) translateY(-120px) rotate(calc(-1 * var(--angle)));
     }
     to {
-      transform: rotate(var(--angle)) translateY(-75px) rotate(calc(-1 * var(--angle) - 360deg));
+      transform: rotate(calc(var(--angle) + 360deg)) translateY(-120px) rotate(calc(-1 * (var(--angle) + 360deg)));
     }
   }
 
   .bento-card-1 .orbit-center {
-    bottom: -10px !important;
+    bottom: -22px !important;
     left: 50% !important;
     transform: translateX(-50%) !important;
   }
 
+  .bento-card-1 .orbit-pulse {
+    width: 96px !important;
+    height: 96px !important;
+  }
+
   .bento-card-1 .orbit-center-badge {
-    width: 38px !important;
-    height: 38px !important;
+    width: 80px !important;
+    height: 80px !important;
   }
 
   .bento-card-1 .orbit-center-icon {
-    width: 20px !important;
-    height: 20px !important;
+    width: 52px !important;
+    height: 52px !important;
   }
 
   /* Card 5: Burnout & Carriera - Prominent Growth Staircase on Mobile */
@@ -2775,7 +2777,7 @@ body {
 
 
 
-  /* Rotating Brand Flowers on Mobile (All Yellow #fbf8a2, Marginal Peeking - Zero Text Overlap) */
+  /* Rotating Brand Flowers on Mobile (All Yellow #fbf8a2, Positioned on the Right) */
   .interactive-brand-flower {
     display: block !important;
     pointer-events: none !important;
@@ -3364,6 +3366,11 @@ body {
     width: 100% !important;
     height: 46px !important;
     margin-top: 4px !important;
+  }
+
+  /* Contact Section: Hide Flower on Mobile Only */
+  .contact-section .interactive-brand-flower {
+    display: none !important;
   }
 }
 

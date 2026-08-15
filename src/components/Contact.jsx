@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import InteractiveFlower from './InteractiveFlower';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -34,6 +35,16 @@ const Contact = () => {
 
   return (
     <section className="contact-section" id="contact">
+      {/* Decorative Interactive Flower (Yellow on Left, Overlapping Footer Backdrop) */}
+      <InteractiveFlower 
+        size={480} 
+        position={{ top: '180px', left: '-220px' }} 
+        baseRotation={-15} 
+        rotateDirection={-1} 
+        speed={0.35} 
+        color="#fbf8a2"
+      />
+
       <div className="contact-container">
         
         <header className="contact-header">
