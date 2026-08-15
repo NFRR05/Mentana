@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Sun } from 'lucide-react';
 
 const payoffs = [
@@ -9,6 +9,15 @@ const payoffs = [
 
 const Hero = () => {
   const [currentPayoff, setCurrentPayoff] = useState(0);
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.muted = true;
+      videoRef.current.defaultMuted = true;
+      videoRef.current.play().catch(() => {});
+    }
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -21,15 +30,19 @@ const Hero = () => {
     <section className="hero-wrapper">
       <div className="hero-container">
         <video 
+          ref={videoRef}
           src="/hero-bg.webm" 
           autoPlay 
           loop 
           muted 
+          defaultMuted
           playsInline 
           webkit-playsinline="true"
           disablePictureInPicture
           className="hero-video"
-        />
+        >
+          <source src="/hero-bg.webm" type="video/webm" />
+        </video>
         
         <div className="hero-overlay"></div>
         
