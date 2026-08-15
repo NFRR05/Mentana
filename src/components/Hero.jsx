@@ -26,6 +26,8 @@ const Hero = () => {
           loop 
           muted 
           playsInline 
+          webkit-playsinline="true"
+          disablePictureInPicture
           className="hero-video"
         />
         
