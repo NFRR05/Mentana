@@ -387,11 +387,6 @@ const TherapistMatchingPage = () => {
                   </div>
                 </div>
 
-                <div className="therapist-match-explanation">
-                  <span className="explanation-header">Perché questo match fa per te:</span>
-                  <p className="explanation-text">{matchedTherapist.matchingReason}</p>
-                </div>
-
                 <p className="therapist-bio-text">{matchedTherapist.bio}</p>
 
                 {/* Specialties Badges */}

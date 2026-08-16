@@ -184,8 +184,8 @@ body {
   color: white;
   border: none;
   border-radius: 12px;
-  height: 42px;
-  padding: 0 20px;
+  height: 48px;
+  padding: 0 22px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -196,6 +196,7 @@ body {
   transition: all 0.3s ease;
   overflow: hidden;
   position: relative;
+  box-sizing: border-box;
 }
 
 .nav-cta::before {
@@ -338,7 +339,7 @@ body {
   color: #FFFFFF;
   border: none;
   border-radius: 12px;
-  height: 52px;
+  height: 48px;
   width: 100%;
   padding: 0 24px;
   display: inline-flex;
@@ -346,11 +347,12 @@ body {
   justify-content: center;
   font-family: 'Inter', sans-serif;
   font-weight: 600;
-  font-size: 1.05rem;
+  font-size: 1rem;
   cursor: pointer;
   transition: all 0.3s ease;
   overflow: hidden;
   position: relative;
+  box-sizing: border-box;
 }
 
 .mobile-menu-cta::before {
@@ -497,8 +499,8 @@ body {
   color: var(--text-color);
   border: none;
   border-radius: 12px;
-  height: 42px;
-  padding: 0 20px;
+  height: 48px;
+  padding: 0 22px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -509,6 +511,7 @@ body {
   transition: all 0.3s ease;
   overflow: hidden;
   position: relative;
+  box-sizing: border-box;
 }
 
 .hero-cta::before {
@@ -2416,10 +2419,11 @@ input[type="date"]::-webkit-date-and-time-value {
   }
 
   .hero-cta {
-    height: 44px;
-    padding: 0 20px;
+    height: 48px !important;
+    padding: 0 22px;
     font-size: 0.92rem;
     border-radius: 12px;
+    box-sizing: border-box;
   }
 
   .hero-cta::before {
@@ -3470,8 +3474,9 @@ input[type="date"]::-webkit-date-and-time-value {
 
   .contact-submit-btn {
     width: 100% !important;
-    height: 46px !important;
+    height: 48px !important;
     margin-top: 4px !important;
+    box-sizing: border-box;
   }
 
   /* Contact Section: Hide Flower on Mobile Only */
@@ -3729,10 +3734,11 @@ input[type="date"]::-webkit-date-and-time-value {
 }
 
 .matching-start-btn {
-  padding: 0 36px;
-  height: 52px;
-  font-size: 1rem;
+  padding: 0 32px;
+  height: 48px;
+  font-size: 0.95rem;
   gap: 10px;
+  box-sizing: border-box;
 }
 
 /* 2. Step Questionnaire (Clean Minimalist, no outer card box) */
@@ -4124,43 +4130,6 @@ input[type="date"]::-webkit-date-and-time-value {
   margin: 0;
 }
 
-.therapist-exp-badge {
-  display: inline-block;
-  background: #F4F4F6;
-  padding: 4px 10px;
-  border-radius: 8px;
-  font-size: 0.78rem;
-  color: #555555;
-  font-weight: 500;
-  font-family: 'Inter', sans-serif;
-}
-
-.therapist-match-explanation {
-  background: #FDFDE9;
-  border: 1px solid rgba(251, 248, 162, 0.8);
-  border-radius: 12px;
-  padding: 14px 18px;
-}
-
-.explanation-header {
-  display: block;
-  font-size: 0.82rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #1A1A1A;
-  margin-bottom: 4px;
-  font-family: 'Inter', sans-serif;
-}
-
-.explanation-text {
-  font-family: 'Inter', sans-serif;
-  font-size: 0.9rem;
-  line-height: 1.45;
-  color: #444444;
-  margin: 0;
-}
-
 .therapist-bio-text {
   font-family: 'Inter', sans-serif;
   font-size: 0.92rem;
@@ -4189,8 +4158,8 @@ input[type="date"]::-webkit-date-and-time-value {
 .matching-book-btn {
   width: 100% !important;
   justify-content: center;
-  height: 50px;
-  font-size: 1rem;
+  height: 48px;
+  font-size: 0.95rem;
   gap: 10px;
   text-decoration: none;
   box-sizing: border-box;
@@ -4199,29 +4168,36 @@ input[type="date"]::-webkit-date-and-time-value {
 .matching-restart-box {
   display: flex;
   justify-content: center;
-  margin-top: 10px;
+  margin-top: 16px;
+  width: 100%;
 }
 
 .matching-restart-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  background: transparent;
+  background: #FFFFFF;
   border: 1px solid rgba(0, 0, 0, 0.12);
-  color: #555555;
-  padding: 10px 20px;
-  border-radius: 999px;
+  color: #1A1A1A;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 12px;
   font-family: 'Inter', sans-serif;
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
 }
 
-.matching-restart-btn:hover {
-  background-color: #FFFFFF;
+.matching-restart-btn:hover,
+.matching-restart-btn:active {
+  background-color: #F8F8F8;
   color: #1A1A1A;
-  border-color: #1A1A1A;
+  border-color: rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 /* Mobile Responsiveness */
@@ -4232,6 +4208,10 @@ input[type="date"]::-webkit-date-and-time-value {
   .matching-intro-card {
     padding: 20px 0;
   }
+  .matching-start-btn {
+    width: 100% !important;
+    height: 48px !important;
+  }
   .matching-step-card {
     padding: 10px 0;
   }
@@ -4241,6 +4221,7 @@ input[type="date"]::-webkit-date-and-time-value {
   }
   .matching-next-btn {
     width: 100% !important;
+    height: 48px !important;
   }
   .matching-therapist-card {
     grid-template-columns: 1fr;
@@ -4250,6 +4231,14 @@ input[type="date"]::-webkit-date-and-time-value {
   }
   .therapist-card-visual {
     aspect-ratio: 16/11;
+  }
+  .matching-book-btn {
+    width: 100% !important;
+    height: 48px !important;
+  }
+  .matching-restart-btn {
+    width: 100% !important;
+    height: 48px !important;
   }
 }
 
