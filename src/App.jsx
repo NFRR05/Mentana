@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
+import { NavigationProvider } from './components/PageTransition';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import HowItWorks from './components/HowItWorks';
@@ -11,6 +12,7 @@ import Stories from './components/Stories';
 import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import NotFound from './components/NotFound';
+import TherapistMatchingPage from './components/TherapistMatchingPage';
 
 function App() {
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
@@ -49,26 +51,43 @@ function App() {
     };
   }, [currentPath]);
 
-  // Route matching: if route is not home, show custom 404 page
+  // Route matching: home, therapist matching, or 404
   const normalizedPath = currentPath.toLowerCase().replace(/\/+$/, '') || '/';
   const isHome = normalizedPath === '/' || normalizedPath === '/index.html';
+  const isMatchingTest = 
+    normalizedPath === '/trova-il-tuo-terapeuta' || 
+    normalizedPath === '/trova-terapeuta' || 
+    normalizedPath === '/test-matching' || 
+    normalizedPath === '/terapeuti-test';
 
-  if (!isHome) {
-    return <NotFound />;
-  }
+  const renderPage = () => {
+    if (isMatchingTest) {
+      return <TherapistMatchingPage />;
+    }
+
+    if (!isHome) {
+      return <NotFound />;
+    }
+
+    return (
+      <>
+        <Navbar />
+        <Hero />
+        <ProofSection />
+        <HowItWorks />
+        <Services />
+        <Therapists />
+        <Stories />
+        <FAQ />
+        <Contact />
+      </>
+    );
+  };
 
   return (
-    <>
-      <Navbar />
-      <Hero />
-      <ProofSection />
-      <HowItWorks />
-      <Services />
-      <Therapists />
-      <Stories />
-      <FAQ />
-      <Contact />
-    </>
+    <NavigationProvider onPathChange={setCurrentPath} currentPath={currentPath}>
+      {renderPage()}
+    </NavigationProvider>
   );
 }
 

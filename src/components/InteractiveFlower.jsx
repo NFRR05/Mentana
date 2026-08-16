@@ -94,8 +94,8 @@ const InteractiveFlower = ({
         height: `${size}px`,
         position: 'absolute',
         ...position,
-        pointerEvents: 'auto',
-        zIndex: 1,
+        pointerEvents: 'none',
+        zIndex: 0,
         willChange: 'transform',
         transition: 'filter 0.3s ease'
       }}

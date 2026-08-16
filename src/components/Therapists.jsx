@@ -101,7 +101,7 @@ const Therapists = () => {
             </p>
 
             <div className="therapists-cta-wrapper">
-              <button className="nav-cta">Trova il tuo terapeuta</button>
+              <a href="/trova-il-tuo-terapeuta" className="nav-cta" style={{ textDecoration: 'none' }}>Trova il tuo terapeuta</a>
             </div>
           </div>
         </div>
