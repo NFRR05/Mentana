@@ -14,42 +14,39 @@ const therapistsDatabase = [
     id: 'elena-moretti',
     name: 'Dott.ssa Elena Moretti',
     role: 'Psicoterapeuta Cognitivo-Comportamentale (CBT)',
-    experience: '12 anni di esperienza clinica',
     image: '/therapist-1.jpg',
-    specialties: ['Ansia e Attacchi di Panico', 'Gestione dello Stress', 'Fobie e Blocchi Emotivi', 'CBT Avanzata'],
+    specialties: ['Ansia e Panico', 'Gestione Stress', 'Fobie', 'CBT'],
     targetAreas: ['ansia', 'burnout', 'crescita', 'altro'],
     gender: 'female',
     style: 'cbt',
-    bio: 'Specializzata in psicoterapia cognitivo-comportamentale, la Dott.ssa Moretti adotta un approccio concreto, orientato al presente e alla risoluzione rapida di schemi disfunzionali e stati ansiosi acuti.',
-    matchingReason: 'Il tuo profilo evidenzia il bisogno di strategie pratiche, misurabili e validate scientificamente per superare l’ansia e ritrovare serenità e padronanza emotiva.',
+    bio: 'Specializzata in CBT con focus su gestione dell’ansia, stress e risoluzione rapida di schemi disfunzionali.',
+    matchingReason: 'Profilo ideale per strategie pratiche e scientificamente validate contro l’ansia.',
     availability: 'Mattina e Pomeriggio (Online)'
   },
   {
     id: 'marco-valenti',
     name: 'Dott. Marco Valenti',
     role: 'Psichiatra e Psicoterapeuta Integrato',
-    experience: '16 anni di esperienza clinica',
     image: '/therapist-2.jpg',
-    specialties: ['Burnout & Sovraccarico Lavorativo', 'Disturbi dell’Umore', 'Terapia Medica Integrata', 'Stress Cronico'],
+    specialties: ['Burnout Lavorativo', 'Disturbi Umore', 'Stress Cronico'],
     targetAreas: ['burnout', 'umore', 'ansia', 'altro'],
     gender: 'male',
     style: 'integrato',
-    bio: 'Medico psichiatra e psicoterapeuta, il Dott. Valenti offre una visione olistica del benessere psicofisico, eccellendo nella decostruzione dello stress da prestazione e nella prevenzione del burnout.',
-    matchingReason: 'Perfetto per chi vive dinamiche di forte pressione professionale o calo energetico e necessita di un inquadramento clinico profondo e integrato.',
+    bio: 'Approccio olistico e integrato mente-corpo, specializzato in prevenzione del burnout e stress professionale.',
+    matchingReason: 'Indicato per gestire sovraccarico lavorativo e ritrovare equilibrio psicofisico.',
     availability: 'Pomeriggio e Sera (Online)'
   },
   {
     id: 'chiara-rinaldi',
     name: 'Dott.ssa Chiara Rinaldi',
     role: 'Psicoterapeuta Sistemico-Relazionale',
-    experience: '10 anni di esperienza clinica',
     image: '/therapist-3.jpg',
-    specialties: ['Terapia di Coppia e Relazioni', 'Crescita Personale', 'Dinamiche Familiari', 'Autostima & Confini'],
+    specialties: ['Terapia di Coppia', 'Relazioni', 'Crescita Personale', 'Autostima'],
     targetAreas: ['coppia', 'crescita', 'umore', 'altro'],
     gender: 'female',
     style: 'relazionale',
-    bio: 'Formatasi nel modello sistemico-relazionale, la Dott.ssa Rinaldi accompagna singoli e coppie nel ridefinire i pattern comunicativi, elaborare vissuti relazionali complessi e valorizzare la propria unicità.',
-    matchingReason: 'Ideale per esplorare le dinamiche affettive, migliorare la qualità dei legami e costruire un percorso di fioritura personale e consapevolezza.',
+    bio: 'Focus su dinamiche relazionali, comunicazione interpersonale, legami familiari e autostima.',
+    matchingReason: 'Scelta ideale per migliorare la qualità delle relazioni e favorire la crescita personale.',
     availability: 'Mattina, Pomeriggio e Sera (Online)'
   }
 ];
@@ -388,9 +385,6 @@ const TherapistMatchingPage = () => {
                     <h2 className="therapist-full-name">{matchedTherapist.name}</h2>
                     <p className="therapist-specialization-role">{matchedTherapist.role}</p>
                   </div>
-                  <span className="therapist-exp-badge">
-                    {matchedTherapist.experience}
-                  </span>
                 </div>
 
                 <div className="therapist-match-explanation">
@@ -407,7 +401,7 @@ const TherapistMatchingPage = () => {
                   ))}
                 </div>
 
-                {/* Booking & Actions (No icon inside button text) */}
+                {/* Booking & Actions */}
                 <div className="therapist-card-actions">
                   <a 
                     href="#contact" 
@@ -420,7 +414,7 @@ const TherapistMatchingPage = () => {
                       }
                     }}
                   >
-                    Prenota il Primo Colloquio con {matchedTherapist.name.split(' ')[1]}
+                    Prenota
                   </a>
                 </div>
               </div>
@@ -434,7 +428,7 @@ const TherapistMatchingPage = () => {
                 onClick={handleRestart}
               >
                 <RotateCcw size={15} />
-                <span>Ripeti il questionario con altre preferenze</span>
+                <span>Ripeti il questionario</span>
               </button>
             </div>
           </section>

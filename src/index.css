@@ -2322,18 +2322,23 @@ input[type="date"]::-webkit-date-and-time-value {
     height: 32px;
   }
 
-  /* Hero Mobile (Strictly 100svh Viewport, Content at Bottom) */
+  /* Hero Mobile (Full 100dvh / 100vh Viewport, Content at Bottom) */
   .hero-wrapper {
-    height: 100svh !important;
-    min-height: 100svh !important;
-    max-height: 100svh !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    min-height: -webkit-fill-available !important;
+    max-height: none !important;
     overflow: hidden;
   }
 
   .hero-container {
     height: 100% !important;
-    min-height: 100svh !important;
-    max-height: 100svh !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    min-height: -webkit-fill-available !important;
+    max-height: none !important;
     box-sizing: border-box;
     padding: calc(10px + var(--nav-height)) 20px 24px 20px !important;
     display: flex;
@@ -2358,6 +2363,14 @@ input[type="date"]::-webkit-date-and-time-value {
   }
 
   .hero-video {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: calc(100% + 20px) !important;
+    height: calc(100% + 20px) !important;
+    min-width: 100% !important;
+    min-height: 100% !important;
+    object-fit: cover !important;
     filter: blur(1.5px) saturate(115%) !important;
     -webkit-filter: blur(1.5px) saturate(115%) !important;
     transform: scale(1.02) translate3d(0, 0, 0) !important;
@@ -4246,9 +4259,18 @@ input[type="date"]::-webkit-date-and-time-value {
 
 .page-transition-overlay {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
   width: 100vw;
+  height: 100%;
   height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  min-height: -webkit-fill-available;
   background-color: var(--bg-color);
   z-index: 999999;
   display: flex;
@@ -4314,6 +4336,18 @@ input[type="date"]::-webkit-date-and-time-value {
 }
 
 @media (max-width: 768px) {
+  .page-transition-overlay {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    min-height: -webkit-fill-available !important;
+  }
+
   .page-transition-flower-wrap {
     width: 165px;
     height: 165px;
